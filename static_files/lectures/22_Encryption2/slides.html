@@ -9,7 +9,7 @@
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-8dcd8563ea6803ab7cbb3d71ca5772e1.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.7.34">
 
-  <title>CSE312 Lectures – HTTPS</title>
+  <title>CSE312 Lectures – HTTP over TLS</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -29,7 +29,7 @@
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-f65d2ec59612398c4e579656c3152281.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-19faab6ca467a5f6aafa2424a05cfcb2.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,6 +122,7 @@
     }
   </style>
   </head><body class="quarto-dark"><a class="skip-link" href="#main-content">Skip to main content</a>
+  <!-- <link rel="icon" type="image/x-icon" href="/static_files/favicon.ico"> -->
   <script>
   document.addEventListener("DOMContentLoaded", function () {
     if (document.getElementById("main-content")) {
@@ -142,18 +143,16 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">HTTPS</h1>
-  <p class="subtitle">CSE312 — Web Development</p>
+  <h1 class="title">HTTP over TLS</h1>
 
 <div class="quarto-title-authors">
 </div>
 
 </section>
-<section id="http-over-ssltls" class="slide level2">
-<h2>HTTP over SSL/TLS</h2>
-</section>
-<section id="signed-certificates" class="slide level2">
-<h2>Signed Certificates</h2>
+<section>
+<section id="signed-certificates" class="title-slide slide level1 center">
+<h1>Signed Certificates</h1>
+
 </section>
 <section id="vulnerability" class="slide level2">
 <h2>Vulnerability</h2>
@@ -163,7 +162,10 @@
 <ul>
 <li>Client requests the server's public key</li>
 </ul></li>
-<li>An attacker controlling a router in one of the networks handling your packets can intercept this request and replace it with their own public key</li>
+<li>An attacker controlling a router in one of the networks handling your packets can intercept this request and replace it with their own public key
+<ul>
+<li>This cannot be encrypted</li>
+</ul></li>
 <li>Attacker then intercepts all subsequent requests, decrypts them and responds with their responses</li>
 <li>It looks like you're talking to the server..</li>
 <li>Certificate Authorities (CA) can fix that</li>
@@ -228,9 +230,11 @@
 <li>There must not be any security warnings given by the browser</li>
 </ul></li>
 </ul>
-</section>
-<section id="self-signed-certificates" class="slide level2">
-<h2>Self-Signed Certificates</h2>
+</section></section>
+<section>
+<section id="self-signed-certificates" class="title-slide slide level1 center">
+<h1>Self-Signed Certificates</h1>
+
 </section>
 <section id="self-signed-certificate" class="slide level2">
 <h2>Self-Signed Certificate</h2>
@@ -240,7 +244,7 @@
 <li>Buy a domain name and prove to the CA that you control it</li>
 </ul></li>
 <li>Cannot get a signed cert for "localhost"</li>
-<li>We'll generate our own self-signed certificates for the HW
+<li>You <em>can</em> generate our own self-signed certificates
 <ul>
 <li>For development/educational purposes only!</li>
 <li>When you deploy an app for real users, do not use a self- signed cert!</li>
@@ -262,17 +266,14 @@
 <li>Signing certs</li>
 <li>Validating certs</li>
 </ul></li>
-<li>We'll use OpenSSL in the command line to generate self-signed certificates</li>
+<li>Can use OpenSSL in the command line to generate self-signed certificates</li>
 </ul>
 </section>
 <section id="self-signed-certificate-1" class="slide level2">
 <h2>Self-Signed Certificate</h2>
 <p>openssl req -x509 -newkey rsa:4096 -keyout private.key -out cert.pem -days 365 -sha256 -nodes</p>
 <ul>
-<li>This command has many options
-<ul>
-<li>You can adjust the options for your HW if you'd like</li>
-</ul></li>
+<li>This command has many options</li>
 <li>req
 <ul>
 <li>Request a signed certificate</li>
@@ -313,8 +314,8 @@
 <h2>Self-Signed Certificate</h2>
 <p>openssl req -x509 -newkey rsa:4096 -keyout private.key -out cert.pem -days 365 -sha256 -nodes</p>
 <ul>
-<li>Once SSL is installed (Required on Windows) you can run commands in the command line</li>
-<li>This command will generate a self-signed certificate</li>
+<li>Assuming openSSL is installed you can run commands in the command line</li>
+<li>This command will generate a self-signed certificate and private key</li>
 </ul>
 </section>
 <section id="self-signed-certificate-4" class="slide level2">
@@ -334,16 +335,22 @@
 </ul></li>
 </ul>
 </section>
-<section id="installing-the-certificate" class="slide level2">
-<h2>Installing the Certificate</h2>
+<section id="generating-a-key-pair" class="slide level2">
+<h2>Generating a Key Pair</h2>
+<p>openssl genrsa -out auth_private.key 4096 openssl rsa -in auth_private.key -pubout -out auth_public.key</p>
 <ul>
-<li>Now that we have a certificate, we need to use it in our server to enable TLS</li>
-<li>Could add the cert to our server code directly</li>
-<li>We'll prefer to use a reverse proxy server</li>
+<li>If you only want a public/private key pair
+<ul>
+<li>Without a certificate</li>
+</ul></li>
+<li>You can run these 2 commands</li>
+<li>Helpful for your auth server since you don't need a certificate</li>
 </ul>
-</section>
-<section id="https" class="slide level2">
-<h2>HTTPS</h2>
+</section></section>
+<section>
+<section id="https" class="title-slide slide level1 center">
+<h1>HTTPS</h1>
+
 </section>
 <section id="https-1" class="slide level2">
 <h2>HTTPS</h2>
@@ -371,17 +378,8 @@
 <li>HTTP is not aware that the requests were encrypted or that the responses will be encrypted</li>
 </ul></li>
 </ul>
-<p>Network/Protocol Stack</p>
-<p>Network/Protocol Stack</p>
-<p>HTTP</p>
-<p>HTTP</p>
-<p>TCP</p>
-<p>TLS</p>
-<p>TCP</p>
-<p>IP</p>
-<p>IP</p>
 
-<img data-src="assets/slide18-diagram.jpg" alt="TODO: describe this image" class="r-stretch"></section>
+<img data-src="assets/protocol_stack_tls.svg" alt="On the left, the network/protocol stack is HTTP on top of TCP on top of IP. An arrow points to the new stack on the right: HTTP on top of TLS on top of TCP on top of IP. TLS is the new layer." class="r-stretch"></section>
 <section id="tls-1" class="slide level2">
 <h2>TLS</h2>
 <ul>
@@ -391,15 +389,12 @@
 <li>This will not require any changes to the HTTP side of our servers!</li>
 </ul></li>
 </ul>
-<p>Network/Protocol Stack</p>
-<p>HTTP</p>
-<p>TLS</p>
-<p>TCP</p>
-<p>IP</p>
 
-<img data-src="assets/slide19-diagram.jpg" alt="TODO: describe this image" class="r-stretch"></section>
-<section id="communication-with-tls" class="slide level2">
-<h2>Communication with TLS</h2>
+<img data-src="assets/protocol_stack.svg" alt="The network/protocol stack: HTTP on top of TLS on top of TCP on top of IP." class="r-stretch"></section></section>
+<section>
+<section id="communication-with-tls" class="title-slide slide level1 center">
+<h1>Communication with TLS</h1>
+
 </section>
 <section id="tls-2" class="slide level2">
 <h2>TLS</h2>
@@ -578,8 +573,9 @@
 <li><a href="https://tls.ulfheim.net/">TLS 1.2 Example</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Diffie–Hellman_key_exchange">Diffie-Hellman Key Exchange (Wikipedia)</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Advanced_Encryption_Standard">AES (Wikipedia)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Certificate_authority">CAs (Wikipedia)</a></li>
 </ul>
-</section>
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">

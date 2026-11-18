@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="HTTPS, key exchange, and Certificate Authorities">
 
-<title>HTTPS – CSE312 Lectures</title>
+<title>HTTP over TLS – CSE312 Lectures</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -35,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-9582434199d49cc9e91654cdeeb4866b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7a50e0ac30c972af4133516bac05b195.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-70be65e10dfc7715c7a332b37406eead.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -52,6 +53,7 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 </head><body class="quarto-light"><a class="skip-link" href="#main-content">Skip to main content</a>
+<!-- <link rel="icon" type="image/x-icon" href="/static_files/favicon.ico"> -->
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   if (document.getElementById("main-content")) {
@@ -82,26 +84,32 @@ document.addEventListener("DOMContentLoaded", function () {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#http-over-ssltls" id="toc-http-over-ssltls" class="nav-link active" data-scroll-target="#http-over-ssltls">HTTP over SSL/TLS</a></li>
-  <li><a href="#signed-certificates" id="toc-signed-certificates" class="nav-link" data-scroll-target="#signed-certificates">Signed Certificates</a></li>
+  <li><a href="#signed-certificates" id="toc-signed-certificates" class="nav-link active" data-scroll-target="#signed-certificates">Signed Certificates</a>
+  <ul class="collapse">
   <li><a href="#vulnerability" id="toc-vulnerability" class="nav-link" data-scroll-target="#vulnerability">Vulnerability</a></li>
   <li><a href="#certificate-authority-ca" id="toc-certificate-authority-ca" class="nav-link" data-scroll-target="#certificate-authority-ca">Certificate Authority (CA)</a></li>
   <li><a href="#certificate-authority-ca-1" id="toc-certificate-authority-ca-1" class="nav-link" data-scroll-target="#certificate-authority-ca-1">Certificate Authority (CA)</a></li>
   <li><a href="#certificate-authority-ca-2" id="toc-certificate-authority-ca-2" class="nav-link" data-scroll-target="#certificate-authority-ca-2">Certificate Authority (CA)</a></li>
   <li><a href="#certificate-authority-ca-3" id="toc-certificate-authority-ca-3" class="nav-link" data-scroll-target="#certificate-authority-ca-3">Certificate Authority (CA)</a></li>
-  <li><a href="#self-signed-certificates" id="toc-self-signed-certificates" class="nav-link" data-scroll-target="#self-signed-certificates">Self-Signed Certificates</a></li>
+  </ul></li>
+  <li><a href="#self-signed-certificates" id="toc-self-signed-certificates" class="nav-link" data-scroll-target="#self-signed-certificates">Self-Signed Certificates</a>
+  <ul class="collapse">
   <li><a href="#self-signed-certificate" id="toc-self-signed-certificate" class="nav-link" data-scroll-target="#self-signed-certificate">Self-Signed Certificate</a></li>
   <li><a href="#openssl" id="toc-openssl" class="nav-link" data-scroll-target="#openssl">OpenSSL</a></li>
   <li><a href="#self-signed-certificate-1" id="toc-self-signed-certificate-1" class="nav-link" data-scroll-target="#self-signed-certificate-1">Self-Signed Certificate</a></li>
   <li><a href="#self-signed-certificate-2" id="toc-self-signed-certificate-2" class="nav-link" data-scroll-target="#self-signed-certificate-2">Self-Signed Certificate</a></li>
   <li><a href="#self-signed-certificate-3" id="toc-self-signed-certificate-3" class="nav-link" data-scroll-target="#self-signed-certificate-3">Self-Signed Certificate</a></li>
   <li><a href="#self-signed-certificate-4" id="toc-self-signed-certificate-4" class="nav-link" data-scroll-target="#self-signed-certificate-4">Self-Signed Certificate</a></li>
-  <li><a href="#installing-the-certificate" id="toc-installing-the-certificate" class="nav-link" data-scroll-target="#installing-the-certificate">Installing the Certificate</a></li>
-  <li><a href="#https" id="toc-https" class="nav-link" data-scroll-target="#https">HTTPS</a></li>
+  <li><a href="#generating-a-key-pair" id="toc-generating-a-key-pair" class="nav-link" data-scroll-target="#generating-a-key-pair">Generating a Key Pair</a></li>
+  </ul></li>
+  <li><a href="#https" id="toc-https" class="nav-link" data-scroll-target="#https">HTTPS</a>
+  <ul class="collapse">
   <li><a href="#https-1" id="toc-https-1" class="nav-link" data-scroll-target="#https-1">HTTPS</a></li>
   <li><a href="#tls" id="toc-tls" class="nav-link" data-scroll-target="#tls">TLS</a></li>
   <li><a href="#tls-1" id="toc-tls-1" class="nav-link" data-scroll-target="#tls-1">TLS</a></li>
-  <li><a href="#communication-with-tls" id="toc-communication-with-tls" class="nav-link" data-scroll-target="#communication-with-tls">Communication with TLS</a></li>
+  </ul></li>
+  <li><a href="#communication-with-tls" id="toc-communication-with-tls" class="nav-link" data-scroll-target="#communication-with-tls">Communication with TLS</a>
+  <ul class="collapse">
   <li><a href="#tls-2" id="toc-tls-2" class="nav-link" data-scroll-target="#tls-2">TLS</a></li>
   <li><a href="#tls-overview" id="toc-tls-overview" class="nav-link" data-scroll-target="#tls-overview">TLS Overview</a></li>
   <li><a href="#diffie-hellman-key-exchange" id="toc-diffie-hellman-key-exchange" class="nav-link" data-scroll-target="#diffie-hellman-key-exchange">Diffie-Hellman Key Exchange</a></li>
@@ -114,6 +122,7 @@ document.addEventListener("DOMContentLoaded", function () {
   <li><a href="#algorithms-note" id="toc-algorithms-note" class="nav-link" data-scroll-target="#algorithms-note">Algorithms Note</a></li>
   <li><a href="#privacy-note" id="toc-privacy-note" class="nav-link" data-scroll-target="#privacy-note">Privacy Note</a></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further Reading</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -122,10 +131,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">HTTPS</h1>
-<p class="subtitle lead">CSE312 — Web Development</p>
+<h1 class="title">HTTP over TLS</h1>
 </div>
 
+<div>
+  <div class="description">
+    HTTPS, key exchange, and Certificate Authorities
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -140,12 +153,8 @@ document.addEventListener("DOMContentLoaded", function () {
 </header>
 
 
-<section id="http-over-ssltls" class="level2">
-<h2 class="anchored" data-anchor-id="http-over-ssltls">HTTP over SSL/TLS</h2>
-</section>
-<section id="signed-certificates" class="level2">
-<h2 class="anchored" data-anchor-id="signed-certificates">Signed Certificates</h2>
-</section>
+<section id="signed-certificates" class="level1">
+<h1>Signed Certificates</h1>
 <section id="vulnerability" class="level2">
 <h2 class="anchored" data-anchor-id="vulnerability">Vulnerability</h2>
 <ul>
@@ -154,7 +163,10 @@ document.addEventListener("DOMContentLoaded", function () {
 <ul>
 <li>Client requests the server's public key</li>
 </ul></li>
-<li>An attacker controlling a router in one of the networks handling your packets can intercept this request and replace it with their own public key</li>
+<li>An attacker controlling a router in one of the networks handling your packets can intercept this request and replace it with their own public key
+<ul>
+<li>This cannot be encrypted</li>
+</ul></li>
 <li>Attacker then intercepts all subsequent requests, decrypts them and responds with their responses</li>
 <li>It looks like you're talking to the server..</li>
 <li>Certificate Authorities (CA) can fix that</li>
@@ -220,9 +232,9 @@ document.addEventListener("DOMContentLoaded", function () {
 </ul></li>
 </ul>
 </section>
-<section id="self-signed-certificates" class="level2">
-<h2 class="anchored" data-anchor-id="self-signed-certificates">Self-Signed Certificates</h2>
 </section>
+<section id="self-signed-certificates" class="level1">
+<h1>Self-Signed Certificates</h1>
 <section id="self-signed-certificate" class="level2">
 <h2 class="anchored" data-anchor-id="self-signed-certificate">Self-Signed Certificate</h2>
 <ul>
@@ -231,7 +243,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <li>Buy a domain name and prove to the CA that you control it</li>
 </ul></li>
 <li>Cannot get a signed cert for "localhost"</li>
-<li>We'll generate our own self-signed certificates for the HW
+<li>You <em>can</em> generate our own self-signed certificates
 <ul>
 <li>For development/educational purposes only!</li>
 <li>When you deploy an app for real users, do not use a self- signed cert!</li>
@@ -253,17 +265,14 @@ document.addEventListener("DOMContentLoaded", function () {
 <li>Signing certs</li>
 <li>Validating certs</li>
 </ul></li>
-<li>We'll use OpenSSL in the command line to generate self-signed certificates</li>
+<li>Can use OpenSSL in the command line to generate self-signed certificates</li>
 </ul>
 </section>
 <section id="self-signed-certificate-1" class="level2">
 <h2 class="anchored" data-anchor-id="self-signed-certificate-1">Self-Signed Certificate</h2>
 <p>openssl req -x509 -newkey rsa:4096 -keyout private.key -out cert.pem -days 365 -sha256 -nodes</p>
 <ul>
-<li>This command has many options
-<ul>
-<li>You can adjust the options for your HW if you'd like</li>
-</ul></li>
+<li>This command has many options</li>
 <li>req
 <ul>
 <li>Request a signed certificate</li>
@@ -304,8 +313,8 @@ document.addEventListener("DOMContentLoaded", function () {
 <h2 class="anchored" data-anchor-id="self-signed-certificate-3">Self-Signed Certificate</h2>
 <p>openssl req -x509 -newkey rsa:4096 -keyout private.key -out cert.pem -days 365 -sha256 -nodes</p>
 <ul>
-<li>Once SSL is installed (Required on Windows) you can run commands in the command line</li>
-<li>This command will generate a self-signed certificate</li>
+<li>Assuming openSSL is installed you can run commands in the command line</li>
+<li>This command will generate a self-signed certificate and private key</li>
 </ul>
 </section>
 <section id="self-signed-certificate-4" class="level2">
@@ -325,17 +334,21 @@ document.addEventListener("DOMContentLoaded", function () {
 </ul></li>
 </ul>
 </section>
-<section id="installing-the-certificate" class="level2">
-<h2 class="anchored" data-anchor-id="installing-the-certificate">Installing the Certificate</h2>
+<section id="generating-a-key-pair" class="level2">
+<h2 class="anchored" data-anchor-id="generating-a-key-pair">Generating a Key Pair</h2>
+<p>openssl genrsa -out auth_private.key 4096 openssl rsa -in auth_private.key -pubout -out auth_public.key</p>
 <ul>
-<li>Now that we have a certificate, we need to use it in our server to enable TLS</li>
-<li>Could add the cert to our server code directly</li>
-<li>We'll prefer to use a reverse proxy server</li>
+<li>If you only want a public/private key pair
+<ul>
+<li>Without a certificate</li>
+</ul></li>
+<li>You can run these 2 commands</li>
+<li>Helpful for your auth server since you don't need a certificate</li>
 </ul>
 </section>
-<section id="https" class="level2">
-<h2 class="anchored" data-anchor-id="https">HTTPS</h2>
 </section>
+<section id="https" class="level1">
+<h1>HTTPS</h1>
 <section id="https-1" class="level2">
 <h2 class="anchored" data-anchor-id="https-1">HTTPS</h2>
 <ul>
@@ -362,16 +375,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <li>HTTP is not aware that the requests were encrypted or that the responses will be encrypted</li>
 </ul></li>
 </ul>
-<p>Network/Protocol Stack</p>
-<p>Network/Protocol Stack</p>
-<p>HTTP</p>
-<p>HTTP</p>
-<p>TCP</p>
-<p>TLS</p>
-<p>TCP</p>
-<p>IP</p>
-<p>IP</p>
-<p><img src="assets/slide18-diagram.jpg" class="img-fluid" alt="TODO: describe this image"></p>
+<p><img src="assets/protocol_stack_tls.svg" class="img-fluid" alt="On the left, the network/protocol stack is HTTP on top of TCP on top of IP. An arrow points to the new stack on the right: HTTP on top of TLS on top of TCP on top of IP. TLS is the new layer."></p>
 </section>
 <section id="tls-1" class="level2">
 <h2 class="anchored" data-anchor-id="tls-1">TLS</h2>
@@ -382,16 +386,11 @@ document.addEventListener("DOMContentLoaded", function () {
 <li>This will not require any changes to the HTTP side of our servers!</li>
 </ul></li>
 </ul>
-<p>Network/Protocol Stack</p>
-<p>HTTP</p>
-<p>TLS</p>
-<p>TCP</p>
-<p>IP</p>
-<p><img src="assets/slide19-diagram.jpg" class="img-fluid" alt="TODO: describe this image"></p>
+<p><img src="assets/protocol_stack.svg" class="img-fluid" alt="The network/protocol stack: HTTP on top of TLS on top of TCP on top of IP."></p>
 </section>
-<section id="communication-with-tls" class="level2">
-<h2 class="anchored" data-anchor-id="communication-with-tls">Communication with TLS</h2>
 </section>
+<section id="communication-with-tls" class="level1">
+<h1>Communication with TLS</h1>
 <section id="tls-2" class="level2">
 <h2 class="anchored" data-anchor-id="tls-2">TLS</h2>
 <ul>
@@ -569,10 +568,43 @@ document.addEventListener("DOMContentLoaded", function () {
 <li><a href="https://tls.ulfheim.net/">TLS 1.2 Example</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Diffie–Hellman_key_exchange">Diffie-Hellman Key Exchange (Wikipedia)</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Advanced_Encryption_Standard">AES (Wikipedia)</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Certificate_authority">CAs (Wikipedia)</a></li>
 </ul>
+</section>
 </section>
 
 </main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("div.sourceCode[data-highlight-lines]").forEach(function (block) {
+    var lines = block.querySelectorAll("pre > code > span");
+    var spoken = [];
+    var count = 0;
+
+    block.getAttribute("data-highlight-lines").split(/[,|]/).forEach(function (range) {
+      var bounds = range.split("-");
+      var first = parseInt(bounds[0], 10);
+      var last = Math.min(parseInt(bounds[bounds.length - 1], 10), lines.length);
+      if (isNaN(first) || isNaN(last) || first > last) {
+        return;
+      }
+      for (var n = first; n <= last; n++) {
+        lines[n - 1].classList.add("highlight-line");
+        count++;
+      }
+      spoken.push(first === last ? String(first) : first + " to " + last);
+    });
+
+    // Screen readers get the highlighted line numbers, since the highlight itself is visual
+    if (count > 0) {
+      var note = document.createElement("p");
+      note.className = "visually-hidden";
+      note.textContent = (count === 1 ? "Highlighted line " : "Highlighted lines ") + spoken.join(", ");
+      block.insertBefore(note, block.firstChild);
+    }
+  });
+});
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

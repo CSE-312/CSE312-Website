@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="HTTPS and RSA Encryption">
 
 <title>Encryption – CSE312 Lectures</title>
 <style>
@@ -35,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-9582434199d49cc9e91654cdeeb4866b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-7a50e0ac30c972af4133516bac05b195.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-70be65e10dfc7715c7a332b37406eead.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -52,6 +53,7 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 </head><body class="quarto-light"><a class="skip-link" href="#main-content">Skip to main content</a>
+<!-- <link rel="icon" type="image/x-icon" href="/static_files/favicon.ico"> -->
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   if (document.getElementById("main-content")) {
@@ -82,14 +84,14 @@ document.addEventListener("DOMContentLoaded", function () {
     <h2 id="toc-title">On this page</h2>
    
   <ul class="collapse">
-  <li><a href="#encryption" id="toc-encryption" class="nav-link active" data-scroll-target="#encryption">Encryption</a></li>
+  <li><a href="#encryption" id="toc-encryption" class="nav-link active" data-scroll-target="#encryption">Encryption</a>
+  <ul class="collapse">
   <li><a href="#the-problem" id="toc-the-problem" class="nav-link" data-scroll-target="#the-problem">The Problem</a></li>
   <li><a href="#the-problem-1" id="toc-the-problem-1" class="nav-link" data-scroll-target="#the-problem-1">The Problem</a></li>
   <li><a href="#the-problem-2" id="toc-the-problem-2" class="nav-link" data-scroll-target="#the-problem-2">The Problem</a></li>
   <li><a href="#the-problem-3" id="toc-the-problem-3" class="nav-link" data-scroll-target="#the-problem-3">The Problem</a></li>
   <li><a href="#the-solution" id="toc-the-solution" class="nav-link" data-scroll-target="#the-solution">The Solution</a></li>
   <li><a href="#encryption-1" id="toc-encryption-1" class="nav-link" data-scroll-target="#encryption-1">Encryption</a></li>
-  <li><a href="#encryption-2" id="toc-encryption-2" class="nav-link" data-scroll-target="#encryption-2">Encryption</a></li>
   <li><a href="#public-key-encryption" id="toc-public-key-encryption" class="nav-link" data-scroll-target="#public-key-encryption">Public Key Encryption</a></li>
   <li><a href="#public-key-encryption-1" id="toc-public-key-encryption-1" class="nav-link" data-scroll-target="#public-key-encryption-1">Public Key Encryption</a></li>
   <li><a href="#public-key-encryption---rsa" id="toc-public-key-encryption---rsa" class="nav-link" data-scroll-target="#public-key-encryption---rsa">Public Key Encryption - RSA</a></li>
@@ -104,8 +106,8 @@ document.addEventListener("DOMContentLoaded", function () {
   <li><a href="#public-key-encryption---rsa-9" id="toc-public-key-encryption---rsa-9" class="nav-link" data-scroll-target="#public-key-encryption---rsa-9">Public Key Encryption - RSA</a></li>
   <li><a href="#public-key-encryption---rsa-10" id="toc-public-key-encryption---rsa-10" class="nav-link" data-scroll-target="#public-key-encryption---rsa-10">Public Key Encryption - RSA</a></li>
   <li><a href="#public-key-encryption---rsa-11" id="toc-public-key-encryption---rsa-11" class="nav-link" data-scroll-target="#public-key-encryption---rsa-11">Public Key Encryption - RSA</a></li>
-  <li><a href="#public-key-encryption-2" id="toc-public-key-encryption-2" class="nav-link" data-scroll-target="#public-key-encryption-2">Public Key Encryption</a></li>
   <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further Reading</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -115,9 +117,13 @@ document.addEventListener("DOMContentLoaded", function () {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Encryption</h1>
-<p class="subtitle lead">CSE312 — Web Development</p>
 </div>
 
+<div>
+  <div class="description">
+    HTTPS and RSA Encryption
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -132,9 +138,8 @@ document.addEventListener("DOMContentLoaded", function () {
 </header>
 
 
-<section id="encryption" class="level2">
-<h2 class="anchored" data-anchor-id="encryption">Encryption</h2>
-</section>
+<section id="encryption" class="level1">
+<h1>Encryption</h1>
 <section id="the-problem" class="level2">
 <h2 class="anchored" data-anchor-id="the-problem">The Problem</h2>
 <ul>
@@ -214,16 +219,9 @@ document.addEventListener("DOMContentLoaded", function () {
 <li>Only the intended recipient can decrypt the cyphertext and read the plaintext message</li>
 </ul>
 </section>
-<section id="encryption-2" class="level2">
-<h2 class="anchored" data-anchor-id="encryption-2">Encryption</h2>
-<p>Meet us at the stick</p>
-<p>Encrypt</p>
-<p>VH6rMQ3CNIVe9FfEzyQgXhc6FZGe3ydwjF6aTr8aIw5zde/</p>
-<p>2BpckQ0kwnBkIBKH4NpGLMYNpjaI1Q2xWhA7qclTfe17C2dXiAKMhdTWQ5+k6w</p>
-<p>Km3wnKCl71TOtsNEVZ3yUEW4jZC+r4a7k7PENhTFWm2kyad62grjBha731Sa+g=</p>
-<p>Decrypt</p>
-<p>Meet us at the stick</p>
-<p><img src="assets/slide08-diagram.jpg" class="img-fluid" alt="TODO: describe this image"></p>
+<section id="encryption-2" class="level2 unnumbered unlisted">
+<h2 class="unnumbered unlisted anchored" data-anchor-id="encryption-2">Encryption</h2>
+<p><img src="assets/encrypt_decrypt.svg" class="img-fluid" alt="The plaintext &quot;Meet us at the stick&quot; is encrypted into a long, random-looking ciphertext. Decrypting the ciphertext gives back the plaintext &quot;Meet us at the stick&quot;."></p>
 </section>
 <section id="public-key-encryption" class="level2">
 <h2 class="anchored" data-anchor-id="public-key-encryption">Public Key Encryption</h2>
@@ -271,12 +269,14 @@ document.addEventListener("DOMContentLoaded", function () {
 <section id="public-key-encryption---rsa-1" class="level2">
 <h2 class="anchored" data-anchor-id="public-key-encryption---rsa-1">Public Key Encryption - RSA</h2>
 <ul>
-<li>Key Generation</li>
+<li>Key Generation
+<ul>
 <li>Choose two [large] prime numbers p and q</li>
 <li>n = p*q</li>
 <li>λ(n) = lcm(p-1, q-1)</li>
 <li>Choose e &lt; λ(n) and gcd(e, λ(n)) = 1</li>
 <li>d = e^{-1} mod λ(n)</li>
+</ul></li>
 <li>Share e and n as the public key</li>
 <li>Keep d as the private key</li>
 <li>Discard p, q, and λ(n)</li>
@@ -285,14 +285,18 @@ document.addEventListener("DOMContentLoaded", function () {
 <section id="public-key-encryption---rsa-2" class="level2">
 <h2 class="anchored" data-anchor-id="public-key-encryption---rsa-2">Public Key Encryption - RSA</h2>
 <ul>
-<li>Encryption</li>
+<li>Encryption
+<ul>
 <li>To send a message m</li>
 <li>Compute c = m^e mod(n)</li>
 <li>Send c</li>
-<li>Decryption</li>
+</ul></li>
+<li>Decryption
+<ul>
 <li>Receive c</li>
 <li>Compute m = c^d mod(n)</li>
 <li>Read m</li>
+</ul></li>
 </ul>
 </section>
 <section id="public-key-encryption---rsa-3" class="level2">
@@ -358,12 +362,14 @@ document.addEventListener("DOMContentLoaded", function () {
 <section id="public-key-encryption---rsa-8" class="level2">
 <h2 class="anchored" data-anchor-id="public-key-encryption---rsa-8">Public Key Encryption - RSA</h2>
 <ul>
-<li>Key Generation</li>
+<li>Key Generation
+<ul>
 <li>Choose two [large] prime numbers p and q</li>
 <li>n = p*q</li>
 <li>λ(n) = lcm(p-1, q-1)</li>
 <li>Choose e &lt; λ(n) and gcd(e, λ(n)) = 1</li>
 <li>d = e^{-1} mod λ(n)</li>
+</ul></li>
 <li>Given p, q, and e an attacker can easily compute d (private key)</li>
 <li>Everyone already has e and n (the public key)</li>
 <li>So just factor n to get p and q, then compute the private key</li>
@@ -388,10 +394,12 @@ document.addEventListener("DOMContentLoaded", function () {
 <section id="public-key-encryption---rsa-10" class="level2">
 <h2 class="anchored" data-anchor-id="public-key-encryption---rsa-10">Public Key Encryption - RSA</h2>
 <ul>
-<li>Encryption</li>
+<li>Encryption
+<ul>
 <li>To send a message m</li>
 <li>Compute c = m^e mod(n)</li>
 <li>Send c</li>
+</ul></li>
 <li>Everyone knows e and n (The public key)</li>
 <li>An attacker can read c if they are within wifi range</li>
 <li>Just have to compute the discrete log_e of c mod n</li>
@@ -404,10 +412,6 @@ document.addEventListener("DOMContentLoaded", function () {
 <li>There is no publicly know algorithm that can efficiently compute discrete logarithms</li>
 <li>This problem is another cryptographic primitive</li>
 </ul>
-</section>
-<section id="public-key-encryption-2" class="level2">
-<h2 class="anchored" data-anchor-id="public-key-encryption-2">Public Key Encryption</h2>
-<p>Demo</p>
 
 
 </section>
@@ -418,8 +422,40 @@ document.addEventListener("DOMContentLoaded", function () {
 <li><a href="https://en.wikipedia.org/wiki/Certificate_authority">CAs (Wikipedia)</a></li>
 </ul>
 </section>
+</section>
 
 </main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("div.sourceCode[data-highlight-lines]").forEach(function (block) {
+    var lines = block.querySelectorAll("pre > code > span");
+    var spoken = [];
+    var count = 0;
+
+    block.getAttribute("data-highlight-lines").split(/[,|]/).forEach(function (range) {
+      var bounds = range.split("-");
+      var first = parseInt(bounds[0], 10);
+      var last = Math.min(parseInt(bounds[bounds.length - 1], 10), lines.length);
+      if (isNaN(first) || isNaN(last) || first > last) {
+        return;
+      }
+      for (var n = first; n <= last; n++) {
+        lines[n - 1].classList.add("highlight-line");
+        count++;
+      }
+      spoken.push(first === last ? String(first) : first + " to " + last);
+    });
+
+    // Screen readers get the highlighted line numbers, since the highlight itself is visual
+    if (count > 0) {
+      var note = document.createElement("p");
+      note.className = "visually-hidden";
+      note.textContent = (count === 1 ? "Highlighted line " : "Highlighted lines ") + spoken.join(", ");
+      block.insertBefore(note, block.firstChild);
+    }
+  });
+});
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

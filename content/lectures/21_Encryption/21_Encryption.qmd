@@ -1,24 +1,18 @@
 ---
 title: "Encryption"
-subtitle: "CSE312 — Web Development"
 lang: en
 
-# TODO: one-sentence summary shown on the lecture index.
-description: ""
+description: "HTTPS and RSA Encryption"
 
 # Merged from the lecture's old .json reading_list.
 reading-list:
   - url: "https://en.wikipedia.org/wiki/RSA_(cryptosystem)"
     text: "RSA (Wikipedia)"
-  - url: "https://en.wikipedia.org/wiki/Certificate_authority"
-    text: "CAs (Wikipedia)"
 
-# Flip to true after reviewing the Quarto deck; until then the
-# schedule links the original PDF instead of Slides / Readable Page.
-released: false
+released: true
 ---
 
-## Encryption
+# Encryption
 
 ## The Problem
 
@@ -69,24 +63,9 @@ released: false
 - No one should be able to read this cypher text except the intended recipient
 - Only the intended recipient can decrypt the cyphertext and read the plaintext message
 
-## Encryption
+## Encryption {.unnumbered .unlisted}
 
-
-Meet us at the stick
-
-Encrypt
-
-VH6rMQ3CNIVe9FfEzyQgXhc6FZGe3ydwjF6aTr8aIw5zde/
-
-2BpckQ0kwnBkIBKH4NpGLMYNpjaI1Q2xWhA7qclTfe17C2dXiAKMhdTWQ5+k6w
-
-Km3wnKCl71TOtsNEVZ3yUEW4jZC+r4a7k7PENhTFWm2kyad62grjBha731Sa+g=
-
-Decrypt
-
-Meet us at the stick
-
-![](assets/slide08-diagram.jpg){fig-alt="TODO: describe this image"}
+![](assets/encrypt_decrypt.svg){fig-alt="The plaintext \"Meet us at the stick\" is encrypted into a long, random-looking ciphertext. Decrypting the ciphertext gives back the plaintext \"Meet us at the stick\"."}
 
 ## Public Key Encryption
 
@@ -118,11 +97,11 @@ Meet us at the stick
 ## Public Key Encryption - RSA
 
 - Key Generation
-- Choose two [large] prime numbers p and q
-- n = p*q
-- λ(n) = lcm(p-1, q-1)
-- Choose e < λ(n) and gcd(e, λ(n)) = 1
-- d = e^{-1} mod λ(n)
+  - Choose two [large] prime numbers p and q
+  - n = p*q
+  - λ(n) = lcm(p-1, q-1)
+  - Choose e < λ(n) and gcd(e, λ(n)) = 1
+  - d = e^{-1} mod λ(n)
 - Share e and n as the public key
 - Keep d as the private key
 - Discard p, q, and λ(n)
@@ -130,13 +109,13 @@ Meet us at the stick
 ## Public Key Encryption - RSA
 
 - Encryption
-- To send a message m
-- Compute c = m^e mod(n)
-- Send c
+  - To send a message m
+  - Compute c = m^e mod(n)
+  - Send c
 - Decryption
-- Receive c
-- Compute m = c^d mod(n)
-- Read m
+  - Receive c
+  - Compute m = c^d mod(n)
+  - Read m
 
 ## Public Key Encryption - RSA
 
@@ -179,11 +158,11 @@ Meet us at the stick
 ## Public Key Encryption - RSA
 
 - Key Generation
-- Choose two [large] prime numbers p and q
-- n = p*q
-- λ(n) = lcm(p-1, q-1)
-- Choose e < λ(n) and gcd(e, λ(n)) = 1
-- d = e^{-1} mod λ(n)
+  - Choose two [large] prime numbers p and q
+  - n = p*q
+  - λ(n) = lcm(p-1, q-1)
+  - Choose e < λ(n) and gcd(e, λ(n)) = 1
+  - d = e^{-1} mod λ(n)
 - Given p, q, and e an attacker can easily compute d (private key)
 - Everyone already has e and n (the public key)
 - So just factor n to get p and q, then compute the private key
@@ -202,9 +181,9 @@ Factoring is hard [We hope]
 ## Public Key Encryption - RSA
 
 - Encryption
-- To send a message m
-- Compute c = m^e mod(n)
-- Send c
+  - To send a message m
+  - Compute c = m^e mod(n)
+  - Send c
 - Everyone knows e and n (The public key)
 - An attacker can read c if they are within wifi range
 - Just have to compute the discrete log_e of c mod n
@@ -216,6 +195,4 @@ Computing a Discrete Log is hard [We hope]
 - There is no publicly know algorithm that can efficiently compute discrete logarithms
 - This problem is another cryptographic primitive
 
-## Public Key Encryption
 
-Demo

@@ -29,7 +29,7 @@
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-f65d2ec59612398c4e579656c3152281.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-19faab6ca467a5f6aafa2424a05cfcb2.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -122,6 +122,7 @@
     }
   </style>
   </head><body class="quarto-dark"><a class="skip-link" href="#main-content">Skip to main content</a>
+  <!-- <link rel="icon" type="image/x-icon" href="/static_files/favicon.ico"> -->
   <script>
   document.addEventListener("DOMContentLoaded", function () {
     if (document.getElementById("main-content")) {
@@ -143,14 +144,15 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">Encryption</h1>
-  <p class="subtitle">CSE312 — Web Development</p>
 
 <div class="quarto-title-authors">
 </div>
 
 </section>
-<section id="encryption" class="slide level2">
-<h2>Encryption</h2>
+<section>
+<section id="encryption" class="title-slide slide level1 center">
+<h1>Encryption</h1>
+
 </section>
 <section id="the-problem" class="slide level2">
 <h2>The Problem</h2>
@@ -231,17 +233,10 @@
 <li>Only the intended recipient can decrypt the cyphertext and read the plaintext message</li>
 </ul>
 </section>
-<section id="encryption-2" class="slide level2">
+<section id="encryption-2" class="slide level2 unnumbered unlisted">
 <h2>Encryption</h2>
-<p>Meet us at the stick</p>
-<p>Encrypt</p>
-<p>VH6rMQ3CNIVe9FfEzyQgXhc6FZGe3ydwjF6aTr8aIw5zde/</p>
-<p>2BpckQ0kwnBkIBKH4NpGLMYNpjaI1Q2xWhA7qclTfe17C2dXiAKMhdTWQ5+k6w</p>
-<p>Km3wnKCl71TOtsNEVZ3yUEW4jZC+r4a7k7PENhTFWm2kyad62grjBha731Sa+g=</p>
-<p>Decrypt</p>
-<p>Meet us at the stick</p>
 
-<img data-src="assets/slide08-diagram.jpg" alt="TODO: describe this image" class="r-stretch"></section>
+<img data-src="assets/encrypt_decrypt.svg" alt="The plaintext &quot;Meet us at the stick&quot; is encrypted into a long, random-looking ciphertext. Decrypting the ciphertext gives back the plaintext &quot;Meet us at the stick&quot;." class="r-stretch"></section>
 <section id="public-key-encryption" class="slide level2">
 <h2>Public Key Encryption</h2>
 <ul>
@@ -288,12 +283,14 @@
 <section id="public-key-encryption---rsa-1" class="slide level2">
 <h2>Public Key Encryption - RSA</h2>
 <ul>
-<li>Key Generation</li>
+<li>Key Generation
+<ul>
 <li>Choose two [large] prime numbers p and q</li>
 <li>n = p*q</li>
 <li>λ(n) = lcm(p-1, q-1)</li>
 <li>Choose e &lt; λ(n) and gcd(e, λ(n)) = 1</li>
 <li>d = e^{-1} mod λ(n)</li>
+</ul></li>
 <li>Share e and n as the public key</li>
 <li>Keep d as the private key</li>
 <li>Discard p, q, and λ(n)</li>
@@ -302,14 +299,18 @@
 <section id="public-key-encryption---rsa-2" class="slide level2">
 <h2>Public Key Encryption - RSA</h2>
 <ul>
-<li>Encryption</li>
+<li>Encryption
+<ul>
 <li>To send a message m</li>
 <li>Compute c = m^e mod(n)</li>
 <li>Send c</li>
-<li>Decryption</li>
+</ul></li>
+<li>Decryption
+<ul>
 <li>Receive c</li>
 <li>Compute m = c^d mod(n)</li>
 <li>Read m</li>
+</ul></li>
 </ul>
 </section>
 <section id="public-key-encryption---rsa-3" class="slide level2">
@@ -375,12 +376,14 @@
 <section id="public-key-encryption---rsa-8" class="slide level2">
 <h2>Public Key Encryption - RSA</h2>
 <ul>
-<li>Key Generation</li>
+<li>Key Generation
+<ul>
 <li>Choose two [large] prime numbers p and q</li>
 <li>n = p*q</li>
 <li>λ(n) = lcm(p-1, q-1)</li>
 <li>Choose e &lt; λ(n) and gcd(e, λ(n)) = 1</li>
 <li>d = e^{-1} mod λ(n)</li>
+</ul></li>
 <li>Given p, q, and e an attacker can easily compute d (private key)</li>
 <li>Everyone already has e and n (the public key)</li>
 <li>So just factor n to get p and q, then compute the private key</li>
@@ -405,10 +408,12 @@
 <section id="public-key-encryption---rsa-10" class="slide level2">
 <h2>Public Key Encryption - RSA</h2>
 <ul>
-<li>Encryption</li>
+<li>Encryption
+<ul>
 <li>To send a message m</li>
 <li>Compute c = m^e mod(n)</li>
 <li>Send c</li>
+</ul></li>
 <li>Everyone knows e and n (The public key)</li>
 <li>An attacker can read c if they are within wifi range</li>
 <li>Just have to compute the discrete log_e of c mod n</li>
@@ -421,10 +426,6 @@
 <li>There is no publicly know algorithm that can efficiently compute discrete logarithms</li>
 <li>This problem is another cryptographic primitive</li>
 </ul>
-</section>
-<section id="public-key-encryption-2" class="slide level2">
-<h2>Public Key Encryption</h2>
-<p>Demo</p>
 
 
 </section>
@@ -434,7 +435,7 @@
 <li><a href="https://en.wikipedia.org/wiki/RSA_(cryptosystem)">RSA (Wikipedia)</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Certificate_authority">CAs (Wikipedia)</a></li>
 </ul>
-</section>
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">

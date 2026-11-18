@@ -1,12 +1,9 @@
 ---
-title: "HTTPS"
-subtitle: "CSE312 — Web Development"
+title: "HTTP over TLS"
 lang: en
 
-# TODO: one-sentence summary shown on the lecture index.
-description: ""
+description: "HTTPS, key exchange, and Certificate Authorities"
 
-# Merged from the lecture's old .json reading_list.
 reading-list:
   - url: "https://tools.ietf.org/html/rfc5246"
     text: "RFC 5246 - TLS 1.2"
@@ -18,15 +15,13 @@ reading-list:
     text: "Diffie-Hellman Key Exchange (Wikipedia)"
   - url: "https://en.wikipedia.org/wiki/Advanced_Encryption_Standard"
     text: "AES (Wikipedia)"
+  - url: "https://en.wikipedia.org/wiki/Certificate_authority"
+    text: "CAs (Wikipedia)"
 
-# Flip to true after reviewing the Quarto deck; until then the
-# schedule links the original PDF instead of Slides / Readable Page.
-released: false
+released: true
 ---
 
-## HTTP over SSL/TLS
-
-## Signed Certificates
+# Signed Certificates
 
 ## Vulnerability
 
@@ -34,6 +29,7 @@ released: false
 - The first step in an HTTPS connection:
   - Client requests the server's public key
 - An attacker controlling a router in one of the networks handling your packets can intercept this request and replace it with their own public key
+  - This cannot be encrypted
 - Attacker then intercepts all subsequent requests, decrypts them and responds with their responses
 - It looks like you're talking to the server..
 - Certificate Authorities (CA) can fix that
@@ -76,14 +72,14 @@ released: false
   - You must obtain and install a valid signed certificate
   - There must not be any security warnings given by the browser
 
-## Self-Signed Certificates
+# Self-Signed Certificates
 
 ## Self-Signed Certificate
 
 - A CA will only sign your certificate if you control a domain name
   - Buy a domain name and prove to the CA that you control it
 - Cannot get a signed cert for "localhost"
-- We'll generate our own self-signed certificates for the HW
+- You _can_ generate our own self-signed certificates
   - For development/educational purposes only!
   - When you deploy an app for real users, do not use a self- signed cert!
   - These certs cannot be verified and are therefor vulnerable to man-in-the-middle attacks
@@ -97,14 +93,13 @@ released: false
   - Generating keys
   - Signing certs
   - Validating certs
-- We'll use OpenSSL in the command line to generate self-signed certificates
+- Can use OpenSSL in the command line to generate self-signed certificates
 
 ## Self-Signed Certificate
 
 openssl req -x509 -newkey rsa:4096 -keyout private.key -out cert.pem -days 365 -sha256 -nodes
 
 - This command has many options
-  - You can adjust the options for your HW if you'd like
 - req
   - Request a signed certificate
 - -x509
@@ -129,8 +124,8 @@ openssl req -x509 -newkey rsa:4096 -keyout private.key -out cert.pem -days 365 -
 
 openssl req -x509 -newkey rsa:4096 -keyout private.key -out cert.pem -days 365 -sha256 -nodes
 
-- Once SSL is installed (Required on Windows) you can run commands in the command line
-- This command will generate a self-signed certificate
+- Assuming openSSL is installed you can run commands in the command line
+- This command will generate a self-signed certificate and private key
 
 ## Self-Signed Certificate
 
@@ -144,13 +139,17 @@ openssl req -x509 -newkey rsa:4096 -keyout private.key -out cert.pem -days 365 -
   - Required to set country code, and you can leave the rest blank
   - Allows you run this command in a script
 
-## Installing the Certificate
+## Generating a Key Pair
 
-- Now that we have a certificate, we need to use it in our server to enable TLS
-- Could add the cert to our server code directly
-- We'll prefer to use a reverse proxy server
+openssl genrsa -out auth_private.key 4096
+openssl rsa -in auth_private.key -pubout -out auth_public.key
 
-## HTTPS
+- If you only want a public/private key pair
+  - Without a certificate
+- You can run these 2 commands
+- Helpful for your auth server since you don't need a certificate
+
+# HTTPS
 
 ## HTTPS
 
@@ -170,25 +169,7 @@ openssl req -x509 -newkey rsa:4096 -keyout private.key -out cert.pem -days 365 -
   - TCP is not aware that the bytes it's sending are encrypted
   - HTTP is not aware that the requests were encrypted or that the responses will be encrypted
 
-Network/Protocol Stack
-
-Network/Protocol Stack
-
-HTTP
-
-HTTP
-
-TCP
-
-TLS
-
-TCP
-
-IP
-
-IP
-
-![](assets/slide18-diagram.jpg){fig-alt="TODO: describe this image"}
+![](assets/protocol_stack_tls.svg){fig-alt="On the left, the network/protocol stack is HTTP on top of TCP on top of IP. An arrow points to the new stack on the right: HTTP on top of TLS on top of TCP on top of IP. TLS is the new layer."}
 
 ## TLS
 
@@ -197,19 +178,9 @@ IP
 - We only need to add the TLS layer to our web apps to gain encryption
   - This will not require any changes to the HTTP side of our servers!
 
-Network/Protocol Stack
+![](assets/protocol_stack.svg){fig-alt="The network/protocol stack: HTTP on top of TLS on top of TCP on top of IP."}
 
-HTTP
-
-TLS
-
-TCP
-
-IP
-
-![](assets/slide19-diagram.jpg){fig-alt="TODO: describe this image"}
-
-## Communication with TLS
+# Communication with TLS
 
 ## TLS
 
