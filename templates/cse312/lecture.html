@@ -13,6 +13,8 @@
                 {% elif content.slides %}
                     - <a href="static_files/slides/{{ content.slides }}" target="_blank" rel="noopener"
                          aria-label="Slides for {{ content.title }} (PDF)">Slides</a>
+                {% elif content.page_url %}
+                    - <a href="{{ content.page_url }}" target="_blank" rel="noopener">{{ content.page_label or "Single Page" }}</a>
                 {% endif %}
             </p>
             {% if content.reading_list %}

@@ -38,6 +38,10 @@ rm -f "${OUTPUT_DIR}/index.html" \
       "${OUTPUT_DIR}/index-listing.json"
 
 echo
+echo "Building combined all-lectures page..."
+python3 "${TOOLS_DIR}/build_all_lectures.py"
+
+echo
 # echo "Verifying rendered output..."
 # python3 "${TOOLS_DIR}/verify_output.py" "${OUTPUT_DIR}"
 
