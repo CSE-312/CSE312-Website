@@ -18,12 +18,12 @@
       "deadline_type": ""
     },
     {
-      "lecture": "presentation.json",
+      "lecture": "presentation1.json",
       "day": "Wednesday",
       "date": "December 2"
     },
     {
-      "lecture": "presentation.json",
+      "lecture": "presentation2.json",
       "day": "Friday",
       "date": "December 4"
     }
